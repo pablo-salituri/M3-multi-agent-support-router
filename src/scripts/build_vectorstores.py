@@ -16,6 +16,8 @@ def main() -> None:
 
     for domain in SUPPORTED_DOMAINS:
         documents = load_domain_documents(domain)
+        if not documents:
+            print(f"WARNING: No documents found for domain '{domain}'.")
         chunks = split_documents(documents)
         build_vector_store(domain, chunks, embeddings)
         summary.append(f"  {domain}: {len(documents)} docs -> {len(chunks)} chunks")
