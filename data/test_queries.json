@@ -1,0 +1,102 @@
+[
+  {
+    "question": "How many vacation days do I accrue per year?",
+    "expected_intent": "hr"
+  },
+  {
+    "question": "What health insurance plans are available for new employees?",
+    "expected_intent": "hr"
+  },
+  {
+    "question": "When does the onboarding orientation take place for new hires?",
+    "expected_intent": "hr"
+  },
+  {
+    "question": "How do I request parental leave?",
+    "expected_intent": "hr"
+  },
+  {
+    "question": "What is the company remote work policy?",
+    "expected_intent": "hr"
+  },
+  {
+    "question": "How do I reset my corporate password?",
+    "expected_intent": "it"
+  },
+  {
+    "question": "How do I set up the company VPN on my laptop?",
+    "expected_intent": "it"
+  },
+  {
+    "question": "What is the process to request a new monitor?",
+    "expected_intent": "it"
+  },
+  {
+    "question": "How should I report a suspected phishing email?",
+    "expected_intent": "it"
+  },
+  {
+    "question": "Where can I find the software catalog to install approved applications?",
+    "expected_intent": "it"
+  },
+  {
+    "question": "How do I submit an expense report for a business trip?",
+    "expected_intent": "finance"
+  },
+  {
+    "question": "What is the approval process for purchase orders over $5,000?",
+    "expected_intent": "finance"
+  },
+  {
+    "question": "When does the annual budget planning cycle close?",
+    "expected_intent": "finance"
+  },
+  {
+    "question": "How do I process a vendor invoice with a PO number?",
+    "expected_intent": "finance"
+  },
+  {
+    "question": "What is the policy for wire transfers above $10,000?",
+    "expected_intent": "finance"
+  },
+  {
+    "question": "I need help setting up my laptop and enrolling in health benefits.",
+    "expected_intent": "ambiguous"
+  },
+  {
+    "question": "My expense reimbursement was rejected and I cannot log into the portal.",
+    "expected_intent": "ambiguous"
+  },
+  {
+    "question": "I'm a new hire and need my accounts configured along with payroll direct deposit setup.",
+    "expected_intent": "ambiguous"
+  },
+  {
+    "question": "What is the weather forecast for tomorrow?",
+    "expected_intent": "unknown"
+  },
+  {
+    "question": "Can you recommend a good restaurant near the office?",
+    "expected_intent": "unknown"
+  },
+  {
+    "question": "I cannot access my payroll portal.",
+    "expected_intent": "ambiguous"
+  },
+  {
+    "question": "My company laptop is not showing expense reports.",
+    "expected_intent": "ambiguous"
+  },
+  {
+    "question": "I need help updating my banking information and employee profile.",
+    "expected_intent": "ambiguous"
+  },
+  {
+    "question": "Who should approve my software purchase request?",
+    "expected_intent": "finance"
+  },
+  {
+    "question": "My onboarding documents are missing from the HR system.",
+    "expected_intent": "unknown"
+  }
+]
