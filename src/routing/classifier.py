@@ -16,8 +16,8 @@ _classifier_chain = (
 )
 
 
-def classify_intent(question: str) -> str:
-    raw = _classifier_chain.invoke({"question": question}).strip().lower().strip("\"'")
+def classify_intent(question: str, *, config: dict | None = None) -> str:
+    raw = _classifier_chain.invoke({"question": question}, config=config or {}).strip().lower().strip("\"'")
     if raw in VALID_CATEGORIES:
         return raw
     return "unknown"

@@ -1,4 +1,5 @@
 from agents import finance_agent, hr_agent, it_agent
+from observability.langfuse_config import flush_langfuse, get_callback_handler, get_langfuse_client
 from routing.classifier import classify_intent
 from routing.fallback_handler import handle_ambiguous, handle_unknown
 
@@ -10,10 +11,37 @@ _AGENT_ROUTES = {
 
 
 def invoke(question: str) -> str:
-    intent = classify_intent(question)
+    langfuse = get_langfuse_client()
+    handler = get_callback_handler()
+    chain_config = {"callbacks": [handler]}
 
-    if intent in _AGENT_ROUTES:
-        return _AGENT_ROUTES[intent](question)
-    if intent == "ambiguous":
-        return handle_ambiguous()
-    return handle_unknown()
+    with langfuse.start_as_current_observation(
+        as_type="span",
+        name="support-router",
+        input={"question": question},
+    ) as root_span:
+        with langfuse.start_as_current_observation(
+            as_type="span",
+            name="intent-classification",
+            input={"question": question},
+        ) as classification_span:
+            intent = classify_intent(question, config=chain_config)
+            classification_span.update(output={"predicted_intent": intent})
+
+        if intent in _AGENT_ROUTES:
+            with langfuse.start_as_current_observation(
+                as_type="span",
+                name=f"{intent}-agent",
+                input={"question": question, "domain": intent},
+            ) as agent_span:
+                response = _AGENT_ROUTES[intent](question, config=chain_config)
+                agent_span.update(output={"response": response})
+        elif intent == "ambiguous":
+            response = handle_ambiguous()
+        else:
+            response = handle_unknown()
+
+        root_span.update(output={"predicted_intent": intent, "response": response})
+
+    flush_langfuse()
+    return response
