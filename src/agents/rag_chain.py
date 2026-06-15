@@ -9,10 +9,12 @@ from rag.embeddings import get_embeddings
 from rag.vector_store import load_vector_store
 
 
+# Concatenate docs
 def _format_docs(docs: list[Document]) -> str:
     return "\n\n".join(doc.page_content for doc in docs)
 
 
+# Return a runnable RAG pipeline that can answer questions using retrieved domain knowledge.
 def create_rag_chain(domain: str, prompt: ChatPromptTemplate):
     embeddings = get_embeddings()
     vectorstore = load_vector_store(domain, embeddings)

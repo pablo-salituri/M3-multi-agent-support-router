@@ -26,6 +26,7 @@ def missing_vector_stores() -> list[str]:
     return [domain for domain in SUPPORTED_DOMAINS if not vector_store_exists(domain)]
 
 
+# Creates and persists a Chroma vector store from document chunks and their embeddings, with indexes and metadata.
 def build_vector_store(
     domain: str,
     chunks: list[Document],

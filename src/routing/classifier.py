@@ -9,6 +9,7 @@ load_dotenv()
 
 VALID_CATEGORIES = frozenset({"hr", "it", "finance", "ambiguous", "unknown"})
 
+# Prompt -> LLM -> Category
 _classifier_chain = (
     ROUTER_PROMPT
     | ChatOpenAI(model=ROUTER_MODEL, temperature=DEFAULT_TEMPERATURE)
