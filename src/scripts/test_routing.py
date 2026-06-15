@@ -16,19 +16,21 @@ def load_test_cases() -> list[dict]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Validate routing classifier against test dataset.")
-    parser.add_argument(
-        "--detailed",
-        action="store_true",
-        help="Also run orchestrator.invoke() and print the final response",
-    )
-    args = parser.parse_args()
+    # parser = argparse.ArgumentParser(
+    #     description="Validate routing classifier against test dataset."
+    # )
+    # parser.add_argument(
+    #     "--detailed",
+    #     action="store_true",
+    #     help="Also run orchestrator.invoke() and print the final response",
+    # )
+    # args = parser.parse_args()
 
-    orchestrator = None
-    if args.detailed:
-        from agents import orchestrator as orchestrator_module
-
-        orchestrator = orchestrator_module
+    # orchestrator = None
+    # if args.detailed:
+    #     from agents import orchestrator as orchestrator_module
+    #
+    #     orchestrator = orchestrator_module
 
     passed = 0
     failed = 0
@@ -47,9 +49,9 @@ def main() -> None:
 
         print(f"{status} | expected={expected} | predicted={predicted}")
 
-        if args.detailed and orchestrator is not None:
-            response = orchestrator.invoke(question)
-            print(f"  Response: {response}")
+        # if args.detailed and orchestrator is not None:
+        #     response = orchestrator.invoke(question)
+        #     print(f"  Response: {response}")
 
     total = passed + failed
     accuracy = (passed / total * 100) if total else 0.0

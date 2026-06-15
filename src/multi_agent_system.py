@@ -1,5 +1,3 @@
-"""Interactive CLI entry point for the multi-agent support router."""
-
 import sys
 import threading
 import time
@@ -15,7 +13,7 @@ BANNER = """
 Multi-Agent Support Router
 ==================================================
 
-Classifies support questions and routes them to specialized HR, IT, or Finance RAG agents.
+Classifies support questions and routes them to specialized RAG agents.
 
 Domains:
   * HR
@@ -33,12 +31,10 @@ Run:
 python src/scripts/build_vectorstores.py"""
 
 EXIT_COMMANDS = frozenset({"exit", "quit"})
-GOODBYE_MESSAGE = "\nGoodbye! Thanks for using Multi-Agent Support Router."
+GOODBYE_MESSAGE = "\nGoodbye! 👋"
 
 
 class Spinner:
-    """Lightweight terminal spinner (dependency-free)."""
-
     _FRAMES = ("|", "/", "-", "\\")
 
     def __init__(self, message: str = "Processing...") -> None:
